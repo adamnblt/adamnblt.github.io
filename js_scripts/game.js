@@ -23,3 +23,12 @@ class Game {
         }
     }
 }
+
+
+
+var game = new Game(6)
+game.deck.shuffle()
+console.log(game.deck.cardNames(game.deck.cards))
+game.createPlayers()
+game.distrib()
+game.players[0].afficheMain()
