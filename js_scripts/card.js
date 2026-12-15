@@ -1,6 +1,6 @@
 const COLORS = ["Carreau", "Coeur", "Trefle", "Pique"]
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'Valet', 'Dame', 'Roi', 'As']
-//const trueValues = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+const trueValues = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 class Card {
     constructor(color, value) {
@@ -20,9 +20,9 @@ class Card {
         return this.Value + " de " + this.Color
     }
 
-    /*get trueValue() {
+    get trueValue() {
         return trueValues[VALUES.indexOf(this._value)]
-    }*/
+    }
 
     set Color(color) {
         if (COLORS.includes(color)) {
@@ -44,7 +44,7 @@ class Deck {
 
     init() {
         this.cards = []
-        
+
         for (let j = 0; j < COLORS.length; j++) {
             for (let i = 0; i < VALUES.length; i++) {
                 const card = new Card(COLORS[j], VALUES[i])
@@ -62,15 +62,11 @@ class Deck {
         return ("Deck shuffled !")
     }
 
-    cardNames() {
+    cardNames(cards) {
         const names = []
-        for (let i = 0; i < this.cards.length; i++) {
-            names.push(this.cards[i].Name)
+        for (let i = 0; i < cards.length; i++) {
+            names.push(cards[i].Name)
         }
         return names
     }
 }
-
-var deck = new Deck()
-console.log(deck.shuffle())
-console.log(deck.cardNames())
