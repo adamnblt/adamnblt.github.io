@@ -22,9 +22,22 @@ class Game {
             }
         }
     }
+
+    findStartingPlayer() {
+        for(let i = 0; i < this.players.length; i++) {
+            if(this.players[i].isStarting()) {
+                this.currentPlayerIndex = i
+                return this.players[i].name
+            }
+        }
+    }
+
+    nextPlayer() {
+        this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.length
+        return this.players[this.currentPlayerIndex]
+    }
+
 }
-
-
 
 var game = new Game(6)
 game.deck.shuffle()
