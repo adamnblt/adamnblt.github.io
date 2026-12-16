@@ -3,12 +3,22 @@ class Player {
         this.name = name
         this.id = id
         this.hand = []
+        this.hasPassed = false
+        this.isStarting = false
     }
 
     isStarting() {
         return this.hand.some(
             c => c.Value === "Dame" && c.Color === "Coeur"
         )
+    }
+
+    isFinished() {
+        return this.hand.length === 0
+    }
+
+    pass() {
+        this.hasPassed = true
     }
 
     poserCarte(card) {
@@ -26,4 +36,9 @@ class Player {
         console.log(game.deck.cardNames(this.hand))
     }
 
+    trierMain() {
+        this.hand.sort((a, b) => {
+            return a.trueValue - b.trueValue
+        })
+    }
 }
